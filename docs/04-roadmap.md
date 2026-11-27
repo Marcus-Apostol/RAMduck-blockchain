@@ -1,41 +1,35 @@
 # RAMduck Roadmap
 
 ## Phase 0 – Foundation (done)
-- [x] Define vision and credit loop
-- [x] Choose practical architecture
-- [x] Write project documentation
-- [x] Create first smart contract sketches
+- [x] Vision and credit loop
+- [x] Architecture chosen
+- [x] Documentation
 
-## Phase 1 – v0.1 (current)
-- [x] Credits contract (mint / burn / ownership)
-- [x] Jobs + Contributor registration contract
-- [x] Simple Python worker that people can run
-- [x] Clear instructions for contributing power
+## Phase 1 – v0.1 (done)
+- [x] Credits + Jobs contracts
+- [x] Basic worker script
+- [x] Contributor registration on-chain
+
+## Phase 2 – v0.2 (current)
+- [x] Real installable software for contributors
+- [x] `ramduck` commands (start / register / demo / status)
+- [x] Local data folder and status tracking
+- [x] Installer script + install guide
 - [ ] Deploy contracts to a public testnet
-- [ ] First real contributor registers and completes a demo job
+- [ ] First external person installs the software and contributes
 
-## Phase 2 – Usable loop
-- Real (lightweight) AI model execution inside the worker
-- Simple way for owner to list registered machines
-- Automated or semi-automated credit payout after job completion
-- Basic web page or script for job submission
+## Phase 3 – Automatic work
+- Worker automatically receives and runs jobs
+- Simple job queue (still owner-controlled)
+- Lightweight real AI model support (text / small image models)
+- Better result verification
 
-## Phase 3 – Public testnet
-- Deployed contracts
-- Open registration
-- Multiple people running workers
-- First public jobs
+## Phase 4 – Public network
+- Public testnet with open registration
+- Basic web UI for submitting jobs and viewing credits
+- Multiple concurrent contributors
 
-## Phase 4 – Hardening
-- Better verification
-- Reputation system that actually reduces bad actors
-- More model types
-- Move toward less central control
-
----
-
-## Immediate next technical tasks for you
-1. Deploy the two contracts (I can give exact steps)
-2. Test the worker yourself with `--demo`
-3. Have one friend register a machine and complete a demo job
-4. Mint them some credits as reward
+## Phase 5 – Hardening & decentralization
+- Reputation system that actually matters
+- Reduced reliance on the owner for matching
+- Explore custom chain / appchain if needed

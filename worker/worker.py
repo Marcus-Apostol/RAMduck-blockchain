@@ -1,95 +1,218 @@
 #!/usr/bin/env python3
 """
-RAMduck Worker v0.1
-Run this on any computer to offer its processing power to the network.
+RAMduck Node v0.2
+Install this software on any computer to offer its processing power
+and earn credits that can be used to run AI.
 
-In this first version:
-- It registers the machine (you paste the transaction or use a connected wallet later)
-- It can run simple AI / compute tasks when given a job
-- Results are saved and can be reported back
-
-Requirements:
-  pip install torch transformers  (optional, for real AI)
-  or just run with --demo for a simulated contribution
+Usage after install:
+  ramduck start          # start contributing (runs in foreground)
+  ramduck status         # show current status
+  ramduck register       # show the string needed to register on-chain
+  ramduck demo           # run one test contribution job
 """
 
 import argparse
-import time
 import json
-import platform
-import psutil
+import time
 import hashlib
+import platform
+import sys
 from datetime import datetime
 from pathlib import Path
 
+try:
+    import psutil
+except ImportError:
+    print("Missing dependency. Run: pip install psutil")
+    sys.exit(1)
+
+# Data directory (created on first run)
+DATA_DIR = Path.home() / ".ramduck"
+CONFIG_FILE = DATA_DIR / "config.json"
+STATUS_FILE = DATA_DIR / "status.json"
+RESULTS_DIR = DATA_DIR / "results"
+
+VERSION = "0.2.0"
+
+
+def ensure_dirs():
+    DATA_DIR.mkdir(exist_ok=True)
+    RESULTS_DIR.mkdir(exist_ok=True)
+
+
+def load_config() -> dict:
+    ensure_dirs()
+    if CONFIG_FILE.exists():
+        return json.loads(CONFIG_FILE.read_text())
+    return {}
+
+
+def save_config(cfg: dict):
+    ensure_dirs()
+    CONFIG_FILE.write_text(json.dumps(cfg, indent=2))
+
+
 def get_machine_info() -> str:
-    """Collect basic hardware info to advertise to the network."""
     cpu = platform.processor() or platform.machine()
-    ram_gb = round(psutil.virtual_memory().total / (1024**3), 1)
+    ram_gb = round(psutil.virtual_memory().total / (1024 ** 3), 1)
     cores = psutil.cpu_count(logical=False) or psutil.cpu_count()
     return f"CPU: {cpu} | Cores: {cores} | RAM: {ram_gb} GB | OS: {platform.system()}"
 
-def run_demo_job(job_id: str, description: str) -> str:
-    """Simulate doing useful work and return a result hash."""
-    print(f"[{datetime.now().isoformat()}] Starting demo job {job_id}")
-    print(f"  Description: {description}")
-    # Simulate compute time
-    for i in range(5):
-        print(f"  Working... {i+1}/5")
-        time.sleep(1)
-    result = f"Demo result for job {job_id} at {datetime.now().isoformat()}"
-    result_hash = hashlib.sha256(result.encode()).hexdigest()[:16]
+
+def save_status(status: dict):
+    ensure_dirs()
+    status["updated_at"] = datetime.now().isoformat()
+    STATUS_FILE.write_text(json.dumps(status, indent=2))
+
+
+def run_demo_job(job_id: str = "demo", description: str = "Test contribution") -> str:
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Starting job {job_id}")
+    print(f"  Task: {description}")
+    for i in range(1, 6):
+        print(f"  Computing... {i}/5")
+        time.sleep(0.8)
+    result = f"RAMduck-v0.2 result | job={job_id} | time={datetime.now().isoformat()}"
+    result_hash = hashlib.sha256(result.encode()).hexdigest()[:20]
+    # Save proof
+    proof = {
+        "job_id": job_id,
+        "description": description,
+        "result_hash": result_hash,
+        "machine": get_machine_info(),
+        "timestamp": datetime.now().isoformat(),
+        "version": VERSION,
+    }
+    proof_path = RESULTS_DIR / f"result_{job_id}_{int(time.time())}.json"
+    proof_path.write_text(json.dumps(proof, indent=2))
     print(f"  Done. Result hash: {result_hash}")
+    print(f"  Proof saved to: {proof_path}")
     return result_hash
 
-def run_simple_text_job(prompt: str) -> str:
-    """
-    Very lightweight text processing (no heavy model required).
-    In later versions this will call real models.
-    """
-    # Simple placeholder – replace with real model later
-    result = f"Processed: {prompt[:100]}... (v0.1 stub)"
-    return hashlib.sha256(result.encode()).hexdigest()[:16]
+
+def cmd_register():
+    """Show the exact string needed to register this machine on the blockchain."""
+    info = get_machine_info()
+    cfg = load_config()
+    print("\n=== Register this computer on RAMduck ===\n")
+    print("1. Open the RAMduckJobs contract on the block explorer")
+    print("2. Connect the wallet that should receive credits")
+    print("3. Call the function:  registerContributor")
+    print("4. Paste this exact string as the argument:\n")
+    print(f'   "{info}"')
+    print()
+    if cfg.get("wallet"):
+        print(f"Saved wallet: {cfg['wallet']}")
+    else:
+        print("Tip: after registering, you can save your wallet address with:")
+        print("  ramduck config --wallet 0xYourAddress")
+    print()
+
+
+def cmd_status():
+    cfg = load_config()
+    print("\n=== RAMduck Node Status ===")
+    print(f"Version     : {VERSION}")
+    print(f"Machine     : {get_machine_info()}")
+    print(f"Data folder : {DATA_DIR}")
+    if cfg.get("wallet"):
+        print(f"Wallet      : {cfg['wallet']}")
+    else:
+        print("Wallet      : (not set)")
+    if STATUS_FILE.exists():
+        st = json.loads(STATUS_FILE.read_text())
+        print(f"Last status : {st.get('state', 'unknown')} at {st.get('updated_at', '?')}")
+    else:
+        print("Last status : never started")
+    results = list(RESULTS_DIR.glob("result_*.json"))
+    print(f"Jobs done   : {len(results)}")
+    print()
+
+
+def cmd_start():
+    """Main contribution loop – keeps the computer available."""
+    print("=" * 50)
+    print(f"  RAMduck Node v{VERSION}")
+    print("  Offering computer power → earning credits")
+    print("=" * 50)
+    print(f"Machine: {get_machine_info()}")
+    print(f"Data:    {DATA_DIR}")
+    print()
+    print("Node is now online and ready for jobs.")
+    print("In this version jobs are assigned by the network owner.")
+    print("Press Ctrl+C to stop.\n")
+
+    save_status({"state": "online", "started_at": datetime.now().isoformat()})
+
+    try:
+        while True:
+            # In future versions this will poll a job queue or listen for work.
+            # For v0.2 we stay online and wait for manual demo / assignment.
+            time.sleep(30)
+            save_status({"state": "online", "heartbeat": datetime.now().isoformat()})
+    except KeyboardInterrupt:
+        print("\nStopping node...")
+        save_status({"state": "offline"})
+        print("Node stopped. Credits already earned stay in your wallet.")
+
+
+def cmd_demo():
+    print("Running one contribution job (demo mode)...")
+    h = run_demo_job("demo", "v0.2 test contribution")
+    print("\nSend this result hash to the network owner so they can")
+    print("mark the job complete and mint your credits.")
+    print(f"Hash: {h}")
+
+
+def cmd_config(wallet: str = None):
+    cfg = load_config()
+    if wallet:
+        cfg["wallet"] = wallet
+        save_config(cfg)
+        print(f"Wallet saved: {wallet}")
+    else:
+        print(json.dumps(cfg, indent=2) if cfg else "No config yet.")
+
 
 def main():
-    parser = argparse.ArgumentParser(description="RAMduck Worker – offer your computer power")
-    parser.add_argument("--demo", action="store_true", help="Run a simulated contribution job")
-    parser.add_argument("--job-id", type=str, default="demo-1", help="Job ID to process")
-    parser.add_argument("--description", type=str, default="Demo AI task", help="Job description")
-    parser.add_argument("--register-only", action="store_true", help="Only show machine info for registration")
+    parser = argparse.ArgumentParser(
+        prog="ramduck",
+        description="RAMduck Node – offer your computer power and earn credits"
+    )
+    sub = parser.add_subparsers(dest="command")
+
+    sub.add_parser("start", help="Start the node and offer power")
+    sub.add_parser("status", help="Show node status")
+    sub.add_parser("register", help="Show how to register this machine on-chain")
+    sub.add_parser("demo", help="Run one test contribution job")
+
+    p_cfg = sub.add_parser("config", help="View or set local config")
+    p_cfg.add_argument("--wallet", help="Save your wallet address")
+
+    # Also support the old style flags for compatibility
+    parser.add_argument("--demo", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--register-only", action="store_true", help=argparse.SUPPRESS)
+
     args = parser.parse_args()
 
-    print("=" * 50)
-    print("  RAMduck Worker v0.1")
-    print("  Offer your computer power → earn credits")
-    print("=" * 50)
-
-    machine_info = get_machine_info()
-    print(f"\nYour machine: {machine_info}\n")
-
-    if args.register_only:
-        print("To register this machine on the blockchain:")
-        print("1. Go to the RAMduckJobs contract on the explorer")
-        print("2. Call registerContributor with this string:")
-        print(f'   "{machine_info}"')
-        print("3. Use the same wallet that will receive credits")
-        return
-
-    if args.demo:
-        result_hash = run_demo_job(args.job_id, args.description)
-        # Save local proof
-        proof = {
-            "job_id": args.job_id,
-            "machine": machine_info,
-            "result_hash": result_hash,
-            "timestamp": datetime.now().isoformat()
-        }
-        Path("last_result.json").write_text(json.dumps(proof, indent=2))
-        print("\nResult saved to last_result.json")
-        print("Send this hash to the network owner so they can mark the job complete and mint your credits.")
+    if args.command == "start":
+        cmd_start()
+    elif args.command == "status":
+        cmd_status()
+    elif args.command == "register" or args.register_only:
+        cmd_register()
+    elif args.command == "demo" or args.demo:
+        cmd_demo()
+    elif args.command == "config":
+        cmd_config(getattr(args, "wallet", None))
     else:
-        print("No job specified. Use --demo to contribute a test job,")
-        print("or --register-only to get the string needed to register your machine.")
+        # Default help
+        parser.print_help()
+        print("\nQuick start:")
+        print("  python worker.py register   # get registration string")
+        print("  python worker.py start      # offer power")
+        print("  python worker.py demo       # do one test job")
+        print("  python worker.py status     # check status")
+
 
 if __name__ == "__main__":
     main()
