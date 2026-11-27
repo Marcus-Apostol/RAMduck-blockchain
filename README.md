@@ -1,25 +1,27 @@
-# RAMduck Blockchain v0.2
+# RAMduck Blockchain v0.3
 
-**People install software on their computers → give processing power → earn credits → use AI.**
+**People install a real desktop app → give computer power → earn credits → use AI.**
 
 ---
 
-## What’s new in v0.2
+## What’s new in v0.3
 
-People can now **install real software** to contribute:
+A proper **graphical desktop application** for contributors.
 
-- One-command installer (`install.sh`)
-- Simple commands: `ramduck start`, `ramduck register`, `ramduck demo`, `ramduck status`
-- Local data folder (`~/.ramduck`) that stores config, status and job results
-- Clear install guide for Linux, macOS and Windows
+- Dark modern interface (no terminal needed)
+- One-click “Start Offering Power”
+- “Register Machine” button that shows the exact text for the blockchain
+- “Run Test Job” with result hash ready to copy
+- Live status (ONLINE / OFFLINE) and activity log
+- Still works on Windows, macOS and Linux
 
-The smart contracts stay the same. The big improvement is the **contributor software**.
+The smart contracts remain the same. The big upgrade is the **user experience**.
 
 ---
 
 ## How people give you their computer power
 
-### 1. Install the software
+### 1. Install
 ```bash
 git clone https://github.com/Marcus-Apostol/RAMduck-blockchain.git
 cd RAMduck-blockchain/worker
@@ -27,25 +29,18 @@ chmod +x install.sh
 ./install.sh
 ```
 
-(Or see `worker/INSTALL.md` for Windows / manual install.)
-
-### 2. Register the machine
+### 2. Open the app
 ```bash
-ramduck register
+python3 ~/.ramduck/bin/ramduck-app
 ```
-Copy the printed string and call `registerContributor(...)` on the Jobs contract with MetaMask.
+(or `python app.py` if running from the folder)
 
-### 3. Start offering power
-```bash
-ramduck start
-```
-Leave it running. The computer is now available to the network.
+### 3. Use the interface
+1. Click **Register Machine** → copy the text → call `registerContributor` on the contract
+2. Click **Start Offering Power** → computer stays online
+3. Click **Run Test Job** → get a result hash → send it to you for credits
 
-### 4. Test contribution
-```bash
-ramduck demo
-```
-Send the result hash to you (the owner). You mark the job complete and mint credits.
+Full guide: `worker/INSTALL.md`
 
 ---
 
@@ -57,39 +52,33 @@ RAMduck/
 ├── contracts/
 │   ├── RAMduckCredits.sol
 │   └── RAMduckJobs.sol
-├── worker/                     ← the software people install
-│   ├── worker.py               ← main program (ramduck)
-│   ├── install.sh              ← one-command installer
-│   ├── INSTALL.md              ← full install guide
+├── worker/                     ← software people install
+│   ├── app.py                  ← DESKTOP APP (main interface)
+│   ├── worker.py               ← command-line version (still available)
+│   ├── install.sh
+│   ├── INSTALL.md
 │   └── requirements.txt
 └── docs/
-    ├── 01-vision.md
-    ├── 02-credit-system.md
-    ├── 03-architecture.md
-    ├── 04-roadmap.md
-    └── 05-getting-started.md
 ```
 
 ---
 
 ## For the owner (you)
 
-1. Deploy the two contracts to a testnet.
-2. Share the GitHub link so people can install the node software.
-3. When someone registers, you see them in the contributor list.
-4. Create jobs → assign machines → receive result hashes → mint credits.
-
-You stay in control of job assignment and credit minting in this version.
+1. Deploy the contracts to a testnet.
+2. Share the GitHub link.
+3. People install the app and register.
+4. You assign jobs, receive result hashes, mint credits.
 
 ---
 
 ## Status
 
-**v0.2 – Installable contributor software**
+**v0.3 – Real desktop app for contributors**
 
-People can install a real node, register their computer, keep it online, and complete test jobs.
+People no longer need the terminal. They get a clean graphical interface to offer their computer power.
 
-Next major steps:
-- Automatic job polling
-- Real lightweight AI models inside the worker
-- Simple web dashboard for you to manage contributors and jobs
+Next:
+- Automatic job receiving inside the app
+- Real AI model execution
+- Simple owner dashboard

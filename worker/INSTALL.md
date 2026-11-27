@@ -1,81 +1,53 @@
-# Install RAMduck Node (v0.2)
+# Install RAMduck Node – Desktop App (v0.3)
 
-This is the software people install on their computers to **give processing power** and earn credits.
+People install this software on their computer to **offer processing power** and earn credits.  
+v0.3 gives them a real graphical app instead of the terminal.
 
 ## Requirements
-- Python 3.8 or newer
-- Internet connection (for later job fetching)
+- Python 3.8 or newer (comes with tkinter on Windows & macOS)
+- On Linux you may need: `sudo apt install python3-tk`
 
 ## Easy install (Linux / macOS)
 
 ```bash
-# 1. Get the code
 git clone https://github.com/Marcus-Apostol/RAMduck-blockchain.git
 cd RAMduck-blockchain/worker
-
-# 2. Run the installer
 chmod +x install.sh
 ./install.sh
 ```
 
-The installer puts the program in `~/.ramduck/bin/ramduck`.
-
-Then add it to your PATH (optional but recommended):
+Then open the app:
 
 ```bash
-echo 'export PATH="$HOME/.ramduck/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
+python3 ~/.ramduck/bin/ramduck-app
 ```
 
-## Manual install (any OS including Windows)
+Or add to PATH and run `ramduck-gui`.
+
+## Manual install (Windows & any OS)
+
+1. Install Python from https://www.python.org/downloads/  
+   (make sure \u201cAdd Python to PATH\u201d is checked on Windows)
+
+2. Download or clone the repo, then:
 
 ```bash
-git clone https://github.com/Marcus-Apostol/RAMduck-blockchain.git
 cd RAMduck-blockchain/worker
 pip install -r requirements.txt
+python app.py
 ```
 
-Run with:
+That opens the desktop application.
 
-```bash
-python worker.py register
-python worker.py start
-python worker.py demo
-python worker.py status
-```
+## What the app does
 
-On Windows you can also double-click `worker.py` after installing Python, or create a shortcut.
+- Shows your computer\u2019s hardware info
+- **Register Machine** \u2192 gives you the exact text to paste into the blockchain contract
+- **Start Offering Power** \u2192 puts your computer online so the network can use it
+- **Run Test Job** \u2192 does a contribution and shows you the result hash to send for credits
+- Live activity log and status (ONLINE / OFFLINE)
 
-## After installation – how to give power
-
-1. **Register your machine**
-   ```bash
-   ramduck register
-   ```
-   (or `python worker.py register`)
-   Copy the printed machine string and call `registerContributor` on the RAMduckJobs contract with MetaMask.
-
-2. **Start offering power**
-   ```bash
-   ramduck start
-   ```
-   Leave this running. Your computer is now available to the network.
-
-3. **Do a test job**
-   ```bash
-   ramduck demo
-   ```
-   Send the resulting hash to the network owner so they can reward you with credits.
-
-4. **Check status anytime**
-   ```bash
-   ramduck status
-   ```
-
-## Data location
-All config, status and job results are stored in:
-- Linux/macOS: `~/.ramduck/`
-- Windows: `C:\Users\<you>\.ramduck\`
+All data is stored in `~/.ramduck` (or `C:\Users\<you>\.ramduck` on Windows).
 
 ## Uninstall
-Just delete the `~/.ramduck` folder and remove the PATH line if you added it.
+Delete the folder `~/.ramduck` (or the Windows equivalent).

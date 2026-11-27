@@ -1,35 +1,38 @@
 # RAMduck Roadmap
 
-## Phase 0 – Foundation (done)
+## Phase 0 \u2013 Foundation (done)
 - [x] Vision and credit loop
 - [x] Architecture chosen
 - [x] Documentation
 
-## Phase 1 – v0.1 (done)
+## Phase 1 \u2013 v0.1 (done)
 - [x] Credits + Jobs contracts
 - [x] Basic worker script
 - [x] Contributor registration on-chain
 
-## Phase 2 – v0.2 (current)
-- [x] Real installable software for contributors
-- [x] `ramduck` commands (start / register / demo / status)
+## Phase 2 \u2013 v0.2 (done)
+- [x] Installable software with CLI commands
 - [x] Local data folder and status tracking
-- [x] Installer script + install guide
-- [ ] Deploy contracts to a public testnet
-- [ ] First external person installs the software and contributes
 
-## Phase 3 – Automatic work
-- Worker automatically receives and runs jobs
-- Simple job queue (still owner-controlled)
-- Lightweight real AI model support (text / small image models)
+## Phase 3 \u2013 v0.3 (current)
+- [x] Real desktop graphical app (no terminal required)
+- [x] Start / Stop offering power from the UI
+- [x] Register Machine + Test Job buttons
+- [x] Live status and activity log
+- [ ] Deploy contracts to a public testnet
+- [ ] First external users install the desktop app
+
+## Phase 4 \u2013 Automatic work
+- App automatically receives and runs jobs
+- Lightweight real AI models inside the worker
 - Better result verification
 
-## Phase 4 – Public network
-- Public testnet with open registration
-- Basic web UI for submitting jobs and viewing credits
+## Phase 5 \u2013 Public network
+- Public testnet + open registration
+- Simple web dashboard for the owner
 - Multiple concurrent contributors
 
-## Phase 5 – Hardening & decentralization
-- Reputation system that actually matters
-- Reduced reliance on the owner for matching
-- Explore custom chain / appchain if needed
+## Phase 6 \u2013 Hardening
+- Reputation system
+- Reduced central control
+- Explore custom chain if needed
