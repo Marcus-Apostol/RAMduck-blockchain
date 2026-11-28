@@ -1,59 +1,63 @@
-# RAMduck Blockchain v0.6
+# RAMduck Blockchain v0.7
 
-**Contributors give power. Jobs are automatic. You use the pooled power to run (and later train) one shared AI.**
+**Contributors give power to answer questions. Anyone (including them) can ask the AI. Jobs are fully automatic — you do not type a command for each question.**
 
 ---
 
-## How it works now
+## How it works
 
-1. **You** start the owner server on your computer:
+1. **You** run the server once:
    ```bash
    cd owner
    python server.py
    ```
-2. **You** create jobs with the coordinator:
-   ```bash
-   python coordinator.py
-   owner> run The future of decentralized AI is
-   ```
-3. **Contributors** open the desktop app, set your server URL (if not local), and click **Start Offering Power**.
-4. Their apps automatically pull jobs, run the AI, and send results back to you.
+2. Open **http://127.0.0.1:8742/** in a browser → type a question → Ask AI.  
+   Or contributors use **Ask the AI** inside their app.
+3. The question **automatically** becomes a job.
+4. Every computer that clicked **Start Offering Power** pulls jobs, runs the AI, and sends answers back.
+5. The answer appears on the web page / in the app.
 
-No manual copy-paste of jobs. The pool works automatically.
+You do **not** need to run `run <prompt>` for normal questions.
 
 ---
 
-## Quick start
+## Contributor app (what people install)
 
-### On your computer (owner)
-```bash
-cd owner
-python server.py          # terminal 1 – keep running
-python coordinator.py     # terminal 2
-owner> run Your prompt here
-owner> status
-```
-
-### On contributor computers
 ```bash
 cd worker
-pip install torch transformers   # once
+pip install torch transformers
 python app.py
 ```
-- Paste your server URL if they are not on the same machine (e.g. `http://YOUR_IP:8742`)
-- Click **Start Offering Power**
+
+In the app they can:
+- **Start Offering Power** → their computer answers questions for the shared AI
+- **Ask the AI** → they use the same AI (network runs the job)
+- Set your server URL if they are not on your machine
+
+---
+
+## Owner
+
+```bash
+cd owner
+python server.py
+```
+
+Then open the browser at the printed URL and ask questions, or share that URL.
+
+Optional CLI still exists (`coordinator.py`) if you want it.
 
 ---
 
 ## Status
 
-| Feature                         | Status        |
-|---------------------------------|---------------|
-| Contributor desktop app         | Working       |
-| Real lightweight AI on nodes    | Working       |
-| Automatic job pull & result push| Working       |
-| Owner server + coordinator      | Working       |
-| Shared “one AI” design          | Defined       |
-| Full distributed training       | Next phase    |
+| Feature                              | Status   |
+|--------------------------------------|----------|
+| Automatic jobs from questions        | Working  |
+| Web page to ask the AI               | Working  |
+| Contributors give power              | Working  |
+| Contributors can also ask the AI     | Working  |
+| Real lightweight AI on nodes         | Working  |
+| Full distributed training            | Later    |
 
 Repo: https://github.com/Marcus-Apostol/RAMduck-blockchain
