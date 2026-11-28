@@ -1,37 +1,27 @@
 # RAMduck Blockchain v0.8
 
-**Contributors give power and can ask the AI. Jobs are automatic. Credits are automatic.**
+**Automatic jobs. Automatic credits.**
 
-## Credit rates (automatic)
+## Credits
 
 | Action | Credits |
 |--------|---------|
-| Answer a question | **+0.01** |
 | Ask a question | **+0.01** |
-| Each continuous hour mining | **+0.001** |
+| Answer a question | **0.01 + 0.001 × hours mined in a row** |
 
-## How to run
+Examples: after 1 hour continuous mining → **0.011** per answer; after 2 hours → **0.012**; and so on.
 
-### Owner (you)
+## Run
+
+Owner:
 ```bash
-cd owner
-python server.py
+cd owner && python server.py
 ```
-Open http://127.0.0.1:8742/ to ask the AI. Questions become jobs automatically.
 
-### Contributors
+Contributors:
 ```bash
-cd worker
-pip install torch transformers
-python app.py
+cd worker && python app.py
 ```
-- **Start Offering Power** → answer jobs + earn hourly mining credits  
-- **Ask the AI** → use the network AI + earn ask credits  
-- Set server URL if not on the same machine  
-
-## Status
-
-Automatic jobs, ask UI, contributor app, and automatic credits are working.  
-On-chain minting of the same balances is optional next.
+Start Offering Power to mine hours and answer jobs. Ask the AI to use the network.
 
 Repo: https://github.com/Marcus-Apostol/RAMduck-blockchain
