@@ -1,38 +1,29 @@
 # RAMduck Roadmap
 
-## Phase 0 \u2013 Foundation (done)
-- [x] Vision and credit loop
-- [x] Architecture chosen
-- [x] Documentation
+## Phase 0–2 (done)
+- Vision, contracts, installable CLI software
 
-## Phase 1 \u2013 v0.1 (done)
-- [x] Credits + Jobs contracts
-- [x] Basic worker script
-- [x] Contributor registration on-chain
+## Phase 3 – v0.3 (done)
+- Desktop graphical app
 
-## Phase 2 \u2013 v0.2 (done)
-- [x] Installable software with CLI commands
-- [x] Local data folder and status tracking
-
-## Phase 3 \u2013 v0.3 (current)
-- [x] Real desktop graphical app (no terminal required)
-- [x] Start / Stop offering power from the UI
-- [x] Register Machine + Test Job buttons
-- [x] Live status and activity log
+## Phase 4 – v0.4 (current)
+- [x] Real AI execution inside the app
+- [x] Tiny language model runs on contributor CPUs
+- [x] Generated text + result hash for rewards
 - [ ] Deploy contracts to a public testnet
-- [ ] First external users install the desktop app
+- [ ] First external users run real AI jobs
 
-## Phase 4 \u2013 Automatic work
-- App automatically receives and runs jobs
-- Lightweight real AI models inside the worker
-- Better result verification
+## Phase 5 – Automatic network jobs
+- App receives jobs from the network automatically
+- Multiple model types (text, small image models)
+- Better verification of results
 
-## Phase 5 \u2013 Public network
-- Public testnet + open registration
+## Phase 6 – Public network + owner tools
+- Public testnet
 - Simple web dashboard for the owner
-- Multiple concurrent contributors
+- Credit balances visible to users
 
-## Phase 6 \u2013 Hardening
-- Reputation system
-- Reduced central control
-- Explore custom chain if needed
+## Later
+- Larger models / optional GPU support
+- Training-style jobs
+- Progressive decentralization

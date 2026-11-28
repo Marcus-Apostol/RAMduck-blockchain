@@ -1,4 +1,4 @@
 psutil>=5.9.0
-# Optional for real models later:
-# torch
-# transformers
+# Required for real AI jobs (v0.4+):
+torch
+transformers

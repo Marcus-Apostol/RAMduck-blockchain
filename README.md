@@ -1,46 +1,29 @@
-# RAMduck Blockchain v0.3
+# RAMduck Blockchain v0.4
 
-**People install a real desktop app → give computer power → earn credits → use AI.**
-
----
-
-## What’s new in v0.3
-
-A proper **graphical desktop application** for contributors.
-
-- Dark modern interface (no terminal needed)
-- One-click “Start Offering Power”
-- “Register Machine” button that shows the exact text for the blockchain
-- “Run Test Job” with result hash ready to copy
-- Live status (ONLINE / OFFLINE) and activity log
-- Still works on Windows, macOS and Linux
-
-The smart contracts remain the same. The big upgrade is the **user experience**.
+**Install the app → offer computer power → run real AI → earn credits.**
 
 ---
 
-## How people give you their computer power
+## What’s new in v0.4
 
-### 1. Install
-```bash
-git clone https://github.com/Marcus-Apostol/RAMduck-blockchain.git
-cd RAMduck-blockchain/worker
-chmod +x install.sh
-./install.sh
-```
+The desktop app can now **actually run AI** on the contributor’s computer.
 
-### 2. Open the app
-```bash
-python3 ~/.ramduck/bin/ramduck-app
-```
-(or `python app.py` if running from the folder)
+- Click **Run AI Job**
+- A tiny language model runs on the local CPU
+- Real generated text is produced
+- A result hash is created so you can reward the contributor with credits
 
-### 3. Use the interface
-1. Click **Register Machine** → copy the text → call `registerContributor` on the contract
-2. Click **Start Offering Power** → computer stays online
-3. Click **Run Test Job** → get a result hash → send it to you for credits
+The model used is deliberately small (`sshleifer/tiny-gpt2`) so it works on normal laptops without a powerful GPU.
 
-Full guide: `worker/INSTALL.md`
+---
+
+## How people contribute power for AI
+
+1. Install the app (see `worker/INSTALL.md`)
+2. (Recommended) `pip install torch transformers`
+3. Open the app → click **Start Offering Power**
+4. Enter a prompt and click **Run AI Job**
+5. Send the result hash to the network owner → receive credits
 
 ---
 
@@ -52,9 +35,9 @@ RAMduck/
 ├── contracts/
 │   ├── RAMduckCredits.sol
 │   └── RAMduckJobs.sol
-├── worker/                     ← software people install
-│   ├── app.py                  ← DESKTOP APP (main interface)
-│   ├── worker.py               ← command-line version (still available)
+├── worker/
+│   ├── app.py              ← Desktop app with real AI
+│   ├── worker.py           ← CLI version
 │   ├── install.sh
 │   ├── INSTALL.md
 │   └── requirements.txt
@@ -63,22 +46,14 @@ RAMduck/
 
 ---
 
-## For the owner (you)
-
-1. Deploy the contracts to a testnet.
-2. Share the GitHub link.
-3. People install the app and register.
-4. You assign jobs, receive result hashes, mint credits.
-
----
-
 ## Status
 
-**v0.3 – Real desktop app for contributors**
+**v0.4 – Real lightweight AI execution**
 
-People no longer need the terminal. They get a clean graphical interface to offer their computer power.
+Contributors can install the app and run actual AI text-generation jobs on their own machines.  
+Larger models, image generation and training jobs will come in later versions.
 
-Next:
-- Automatic job receiving inside the app
-- Real AI model execution
-- Simple owner dashboard
+Next steps:
+- Automatic job assignment from the network
+- More model types
+- Owner dashboard
