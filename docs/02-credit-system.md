@@ -1,29 +1,27 @@
-# RAMduck Credit System
+# RAMduck Credit System (v0.8)
 
-Credits are earned by giving computer power to the shared AI and can later be used inside the network.
+Credits are granted **automatically** by the owner server.
 
-## How credits are earned
+## Rates
 
-1. Contributor installs the app and registers their machine.
-2. They click “Start Offering Power” and leave it running.
-3. Your coordinator sends work (inference steps or training tasks) to online machines.
-4. When a machine finishes its piece of work and the result is accepted, credits are minted to that contributor.
+| Action | Credits |
+|--------|---------|
+| Answer a question (contribute compute) | **+0.01** |
+| Ask a question | **+0.01** |
+| Each full hour of continuous mining (offering power) | **+0.001** |
 
-## What credits are for (current direction)
+## How it works
 
-- Reward for contributing power to the shared AI.
-- Later: limited ability for contributors to also use the shared AI (optional).
+1. Contributor leaves **Start Offering Power** on → heartbeats count toward continuous hours.
+2. Every full hour in a row without a long offline gap → **+0.001**.
+3. When they complete a job (answer) → **+0.01**.
+4. When they ask the AI (with their user/worker id) → **+0.01**.
 
-## Rules for v0.5
+Balances are stored on the owner server (`/credits?user_id=...`).  
+Later these can be mirrored on-chain via the Credits contract.
 
-- You (owner) control when credits are minted.
-- Credits start non-transferable or limited so the focus stays on power → AI.
-- Amount earned depends on how much useful work the machine completed (time × power × success).
+## Continuous mining
 
-## Simple formula (starting point)
-
-```
-Credits = compute units used × base rate × job multiplier
-```
-
-You set the rates.
+- Session starts when the worker comes online.
+- If they go offline for more than ~3 minutes, the continuous hour streak resets.
+- Only full hours count (1h, 2h, 3h, …).
