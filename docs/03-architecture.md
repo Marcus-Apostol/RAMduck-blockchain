@@ -1,86 +1,60 @@
-# RAMduck Architecture (MVP)
+# RAMduck Architecture (v0.5 – Pooled Power)
 
-We start with a **practical MVP**, not a full custom blockchain from day one.  
-Building a brand-new Layer-1 is extremely hard and slow.  
-Most successful compute networks begin as smart contracts + off-chain workers.
+## Goal
 
-## Chosen approach
+Many contributor computers supply power.  
+You, on your personal computer, use that combined power to train and run **one shared AI**.
 
-**Smart contracts on an existing chain (Ethereum L2 or similar) + off-chain compute nodes.**
-
-| Layer                  | Technology                          | Responsibility                              |
-|------------------------|-------------------------------------|---------------------------------------------|
-| Settlement & Credits   | Smart contracts (Solidity)          | Credit balances, job escrow, rewards        |
-| Job Marketplace        | Smart contracts                     | Job posting, matching, status               |
-| Compute Nodes          | Lightweight software (Python/Go)    | Actually run the AI models                  |
-| Verification           | Off-chain + on-chain checks         | Confirm results are correct                 |
-| User Interface         | Simple web app (later)              | Submit jobs, view credits, manage node      |
-
-### Why this path?
-- Much faster to build and test
-- Uses battle-tested security of existing chains
-- Easy to attract early contributors
-- Can later migrate to a custom chain or appchain if needed
-
----
-
-## Core components
-
-### 1. Credit Token / Accounting
-- Tracks how many credits each address owns
-- Locks credits when a job is submitted
-- Releases credits as rewards when work is verified
-
-### 2. Job Registry
-- Users post jobs (description, model type, credit budget)
-- Jobs have states: Open → Assigned → Running → Verified → Completed / Failed
-
-### 3. Contributor Registry
-- Nodes register themselves with public key + hardware specs
-- Network keeps a simple reputation score
-
-### 4. Matching Engine (initially centralized, later decentralized)
-- Early version: a coordinator service that assigns jobs
-- Later: fully on-chain or peer-to-peer matching
-
-### 5. Worker Software
-- Runs on the contributor’s computer
-- Pulls assigned jobs, downloads model if needed, executes, uploads result
-- Reports back to the contracts
-
----
-
-## Data flow (happy path)
+## High-level design
 
 ```
-User submits job + locks credits
-        ↓
-Job appears in marketplace
-        ↓
-Matching engine assigns job to suitable Contributor(s)
-        ↓
-Contributor node downloads job + runs AI model
-        ↓
-Result returned + verified (redundancy or checks)
-        ↓
-Credits released to Contributor(s)
-Result delivered to User
+Contributors (many machines)
+        │
+        │  offer power + run assigned tasks
+        ▼
+   Job / Task Queue  ◄──── Your Coordinator (on your PC)
+        │
+        │  results come back
+        ▼
+   Shared AI state (model + training progress)
+        │
+        └── You train & run the AI using everyone’s power
 ```
 
----
+## Components
 
-## Security notes for MVP
+### 1. Contributor App (what people install)
+- Registers the machine
+- Stays online and reports availability
+- Receives small tasks from you
+- Runs the task (inference step or training micro-batch)
+- Returns the result
+- Earns credits when you accept the work
 
-- Start with high redundancy (3 nodes run the same job)
-- Reputation system: bad results → lower chance of future jobs
-- Rate limiting and staking (later) to reduce spam
-- Keep the first version small and auditable
+### 2. Your Coordinator (runs only on your computer)
+- Sees which contributors are online
+- Splits work (prompts or training steps) across them
+- Collects results
+- Updates the shared AI
+- Tells the blockchain to mint credits
 
----
+### 3. Smart contracts
+- Credit balances
+- Contributor registry
+- Job / work records (optional on-chain)
 
-## Future evolution options
+### 4. Shared AI
+- One model that everyone is helping
+- Lives primarily under your control
+- Gets faster / better as more power joins
 
-1. Move to a custom appchain (Cosmos SDK / Substrate) for lower fees and custom logic
-2. Add zero-knowledge verification for privacy and efficiency
-3. Support more model types and larger models
-4. Governance token for parameter changes
+## Current stage (v0.5)
+
+- Contributor app can stay online and run AI tasks you send
+- Owner coordinator can distribute simple inference work and collect results
+- Training distribution is prepared but starts simple (you still drive the training loop)
+- Full automatic gradient aggregation and large-model training come later
+
+## Why this order
+
+Distributed training is hard. We first make reliable distributed **running** of the same AI, then add proper distributed training on top of that foundation.

@@ -1,29 +1,54 @@
-# RAMduck Blockchain v0.4
+# RAMduck Blockchain v0.5
 
-**Install the app → offer computer power → run real AI → earn credits.**
-
----
-
-## What’s new in v0.4
-
-The desktop app can now **actually run AI** on the contributor’s computer.
-
-- Click **Run AI Job**
-- A tiny language model runs on the local CPU
-- Real generated text is produced
-- A result hash is created so you can reward the contributor with credits
-
-The model used is deliberately small (`sshleifer/tiny-gpt2`) so it works on normal laptops without a powerful GPU.
+**Contributors give computer power. You use that combined power to train and run one shared AI.**
 
 ---
 
-## How people contribute power for AI
+## The model
 
-1. Install the app (see `worker/INSTALL.md`)
-2. (Recommended) `pip install torch transformers`
-3. Open the app → click **Start Offering Power**
-4. Enter a prompt and click **Run AI Job**
-5. Send the result hash to the network owner → receive credits
+- People install a desktop app and leave it running.
+- Their machines only **supply power**.
+- On **your** computer you use everyone’s power together to:
+  - **Run** the AI
+  - **Train** the AI (foundation ready, full distributed training comes next)
+
+All contributors work on the **same** AI. More people online = more power for you.
+
+---
+
+## Two pieces of software
+
+### 1. Contributor App (what other people install)
+```bash
+cd worker
+pip install torch transformers   # for real AI tasks
+python app.py
+```
+They click **Start Offering Power** and can run AI jobs you send.
+
+### 2. Owner Coordinator (only you run this)
+```bash
+cd owner
+python coordinator.py
+```
+Commands:
+- `run <prompt>` – create a job for the shared AI
+- `status` – see pending / completed work
+- `results` – list results
+
+---
+
+## Current status (v0.5)
+
+| Feature                        | Status          |
+|--------------------------------|-----------------|
+| Contributor desktop app        | Working         |
+| Real lightweight AI on nodes   | Working         |
+| Owner coordinator              | Working (basic) |
+| Shared “one AI” design         | Defined         |
+| Automatic job distribution     | Next            |
+| Full distributed training      | Later           |
+| Credit minting from results    | Manual for now  |
 
 ---
 
@@ -32,28 +57,26 @@ The model used is deliberately small (`sshleifer/tiny-gpt2`) so it works on norm
 ```
 RAMduck/
 ├── README.md
-├── contracts/
-│   ├── RAMduckCredits.sol
-│   └── RAMduckJobs.sol
-├── worker/
-│   ├── app.py              ← Desktop app with real AI
-│   ├── worker.py           ← CLI version
+├── contracts/          ← Credits + Jobs contracts
+├── worker/             ← App that contributors install
+│   ├── app.py
 │   ├── install.sh
-│   ├── INSTALL.md
-│   └── requirements.txt
+│   └── …
+├── owner/              ← Tools only you run
+│   └── coordinator.py
 └── docs/
+    ├── 01-vision.md
+    ├── 02-credit-system.md
+    ├── 03-architecture.md
+    └── 04-roadmap.md
 ```
 
 ---
 
-## Status
+## Next steps
 
-**v0.4 – Real lightweight AI execution**
+1. Deploy the contracts to a testnet.
+2. Connect the coordinator so it can automatically push jobs to online contributor apps.
+3. Add proper distributed training steps (micro-batches → you aggregate).
 
-Contributors can install the app and run actual AI text-generation jobs on their own machines.  
-Larger models, image generation and training jobs will come in later versions.
-
-Next steps:
-- Automatic job assignment from the network
-- More model types
-- Owner dashboard
+Repo: https://github.com/Marcus-Apostol/RAMduck-blockchain

@@ -1,26 +1,34 @@
 # RAMduck Vision
 
-## The problem
-Running modern AI is expensive. Most people cannot afford the hardware or cloud bills.  
-At the same time, millions of computers sit idle every day.
+## The idea
 
-## The solution
-RAMduck turns idle computers into a shared AI engine.
+RAMduck is a personal AI that grows stronger as more people contribute computer power.
 
-- You give spare processing power → you earn credits
-- You spend credits → you run AI jobs on the network
-- The blockchain keeps score, matches jobs to machines, and prevents cheating
+- Contributors install a simple app and leave it running.
+- Their computers only supply power.
+- On **your** computer you use the combined power of everyone to:
+  - **Train** the AI
+  - **Run** the AI
+
+Everyone is working on the **same** AI. The more people online, the more computational power you have.
+
+## Roles
+
+| Who            | What they do                                      | What they get                |
+|----------------|---------------------------------------------------|------------------------------|
+| Contributors   | Leave the app running and give CPU/GPU time       | Credits                      |
+| You (Owner)    | Train and run the shared AI using everyone’s power| Full control of the AI       |
 
 ## Core principles
 
-1. **Reciprocity** – Contribute compute, unlock AI usage. No permanent free ride.
-2. **Simplicity for users** – Contributors just run a node. Users just spend credits.
-3. **Open network** – Anyone can join as contributor or user.
-4. **Verifiable work** – The system must be able to check that AI results are real (not fake).
-5. **Progressive decentralization** – Start practical, become more decentralized over time.
+1. One shared AI – all contributors power the same model.
+2. Contributors only give power (they do not control training or the model).
+3. You control training and inference from your own machine.
+4. Credits reward people who keep their computers available.
+5. Start practical, then make matching and verification more automatic.
 
-## What success looks like
+## Success looks like
 
-- A person with a normal PC can earn credits by leaving the node running.
-- Those credits are enough to generate images, run language models, or process data.
-- The network grows because both sides benefit: contributors get free AI access, users get cheaper/more available compute.
+- 20 people leave the app on → you have roughly 20× the compute for training or running the AI.
+- Contributors earn credits simply by staying online and completing the work you send.
+- You can improve the AI over time using the pooled power.
