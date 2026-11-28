@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# RAMduck Node Installer v0.3
-# Installs the desktop app so people can offer computer power with a real interface.
+# RAMduck Node Installer v0.4
+# Desktop app that can run real lightweight AI jobs.
 
 set -e
 
 echo "=========================================="
-echo "  RAMduck Node Installer v0.3"
-echo "  Desktop App – Offer power → earn credits"
+echo "  RAMduck Node Installer v0.4"
+echo "  Offer computer power for real AI jobs"
 echo "=========================================="
 echo
 
@@ -26,37 +26,30 @@ mkdir -p "$INSTALL_DIR"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Copy both the GUI app and the CLI worker
 cp "$SCRIPT_DIR/app.py" "$INSTALL_DIR/ramduck-app"
-cp "$SCRIPT_DIR/worker.py" "$INSTALL_DIR/ramduck"
-chmod +x "$INSTALL_DIR/ramduck-app" "$INSTALL_DIR/ramduck"
+cp "$SCRIPT_DIR/worker.py" "$INSTALL_DIR/ramduck" 2>/dev/null || true
+chmod +x "$INSTALL_DIR/ramduck-app"
 
-echo "Installing dependency (psutil)..."
+echo "Installing base dependency (psutil)..."
 $PYTHON -m pip install --user -q psutil 2>/dev/null || $PYTHON -m pip install -q psutil
 
-# Create a simple launcher script
-cat > "$INSTALL_DIR/ramduck-gui" << 'EOF'
+cat > "$INSTALL_DIR/ramduck-gui" << 'LAUNCHER'
 #!/usr/bin/env bash
 python3 "$HOME/.ramduck/bin/ramduck-app" "$@"
-EOF
+LAUNCHER
 chmod +x "$INSTALL_DIR/ramduck-gui"
 
 echo
 echo "Installation complete!"
 echo
-echo "To open the desktop app:"
+echo "Open the app with:"
 echo "  python3 $INSTALL_DIR/ramduck-app"
 echo
-echo "Or add to your PATH:"
-echo "  export PATH=\"\$HOME/.ramduck/bin:\$PATH\""
-echo "  then run:  ramduck-gui"
+echo "To enable REAL AI jobs (recommended):"
+echo "  pip install torch transformers"
 echo
-echo "------------------------------------------"
-echo "Next steps after opening the app:"
-echo "  1. Click \u201cRegister Machine\u201d and follow the steps"
-echo "  2. Click \u201cStart Offering Power\u201d"
-echo "  3. Optionally run a Test Job"
-echo "------------------------------------------"
+echo "Then click \u201cRun AI Job\u201d inside the app."
+echo "The first run downloads a small model; after that it works offline."
 echo
 echo "Data folder: $HOME/.ramduck"
 echo

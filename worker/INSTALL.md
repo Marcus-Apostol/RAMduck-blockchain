@@ -1,11 +1,11 @@
-# Install RAMduck Node – Desktop App (v0.3)
+# Install RAMduck Node – Desktop App (v0.4)
 
-People install this software on their computer to **offer processing power** and earn credits.  
-v0.3 gives them a real graphical app instead of the terminal.
+People install this software to **offer computer power for real AI jobs** and earn credits.
 
 ## Requirements
-- Python 3.8 or newer (comes with tkinter on Windows & macOS)
-- On Linux you may need: `sudo apt install python3-tk`
+- Python 3.8 or newer
+- On Linux: `sudo apt install python3-tk` (if needed)
+- For real AI: ~1–2 GB free disk space (model + libraries)
 
 ## Easy install (Linux / macOS)
 
@@ -22,32 +22,33 @@ Then open the app:
 python3 ~/.ramduck/bin/ramduck-app
 ```
 
-Or add to PATH and run `ramduck-gui`.
-
-## Manual install (Windows & any OS)
-
-1. Install Python from https://www.python.org/downloads/  
-   (make sure \u201cAdd Python to PATH\u201d is checked on Windows)
-
-2. Download or clone the repo, then:
+## Enable real AI (recommended)
 
 ```bash
-cd RAMduck-blockchain/worker
+pip install torch transformers
+```
+
+The first time you click **Run AI Job** the app will download a tiny language model (~50–100 MB). After that it runs fully offline on your CPU.
+
+## Manual install (Windows)
+
+1. Install Python from python.org (check \u201cAdd to PATH\u201d)
+2. Open a terminal in the `worker` folder:
+
+```bash
 pip install -r requirements.txt
 python app.py
 ```
 
-That opens the desktop application.
+## What the app does in v0.4
 
-## What the app does
+- Shows your computer info
+- **Start Offering Power** \u2192 stays online for the network
+- **Run AI Job** \u2192 actually runs a small language model on your machine and returns generated text + a result hash
+- **Register Machine** \u2192 gives the text to put on the blockchain
+- Activity log and job counter
 
-- Shows your computer\u2019s hardware info
-- **Register Machine** \u2192 gives you the exact text to paste into the blockchain contract
-- **Start Offering Power** \u2192 puts your computer online so the network can use it
-- **Run Test Job** \u2192 does a contribution and shows you the result hash to send for credits
-- Live activity log and status (ONLINE / OFFLINE)
-
-All data is stored in `~/.ramduck` (or `C:\Users\<you>\.ramduck` on Windows).
+Results are saved in `~/.ramduck/results/`.
 
 ## Uninstall
-Delete the folder `~/.ramduck` (or the Windows equivalent).
+Delete the folder `~/.ramduck`.
