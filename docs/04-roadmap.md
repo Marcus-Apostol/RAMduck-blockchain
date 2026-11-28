@@ -1,28 +1,22 @@
 # RAMduck Roadmap
 
 ## Done
-- v0.1–v0.4: contracts, installable app, desktop GUI, real lightweight AI on contributor machines
+- v0.1–v0.5: contracts, GUI app, real AI on nodes, pooled-power design, owner coordinator
 
-## v0.5 (current) – Pooled power design
-- [x] Vision updated: contributors only give power; you train & run the shared AI
-- [x] Architecture for one shared AI powered by many machines
-- [x] Owner Coordinator (basic) so you can create jobs for the shared AI
-- [x] Contributor app still runs real AI tasks
-- [ ] Automatic push of jobs from your coordinator to online apps
-- [ ] Simple result collection back to you
+## v0.6 (current) – Automatic jobs
+- [x] Owner job server (contributors poll it)
+- [x] Contributor app automatically fetches jobs while online
+- [x] Results sent back to the owner automatically
+- [x] Coordinator creates jobs that flow into the pool
+- [ ] Easy way for remote contributors to reach your server (tunnel / public URL)
+- [ ] Credit minting triggered by accepted results
 
-## v0.6 – Working pool
-- Coordinator discovers online contributors
-- Jobs are automatically distributed
-- Results flow back and credits can be minted
-- You can run the shared AI using multiple machines at once
-
-## v0.7 – Training foundation
-- Split training steps across contributors
-- You aggregate updates on your machine
-- First real “train with everyone’s power” loop
+## v0.7 – Stronger pool
+- Multiple contributors on the same job when useful
+- Simple owner dashboard (web or desktop)
+- First distributed training micro-batches
 
 ## Later
-- Larger models / optional GPU
+- Larger models / GPU
+- Public testnet
 - Better verification
-- Public testnet and simple owner dashboard

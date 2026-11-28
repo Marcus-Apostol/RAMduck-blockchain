@@ -1,110 +1,45 @@
 #!/usr/bin/env python3
 """
-RAMduck Owner Coordinator v0.5
-Run this on YOUR personal computer.
+RAMduck Owner Coordinator v0.6
+Talks to the job server so work is automatically given to contributors.
 
-It lets you use the combined power of all contributors
-to run (and later train) the shared AI.
+Typical usage:
+  1. Start the server:   python server.py
+  2. In another terminal: python coordinator.py
+  3. Type: run The future of AI is
 """
 
 import json
-import time
-import hashlib
-from datetime import datetime
+import urllib.request
+import argparse
 from pathlib import Path
 
-VERSION = "0.5.0"
-DATA_DIR = Path.home() / ".ramduck-owner"
-DATA_DIR.mkdir(exist_ok=True)
-JOBS_FILE = DATA_DIR / "jobs.json"
-RESULTS_DIR = DATA_DIR / "results"
-RESULTS_DIR.mkdir(exist_ok=True)
+DEFAULT_URL = "http://127.0.0.1:8742"
+VERSION = "0.6.0"
 
 
-def load_jobs():
-    if JOBS_FILE.exists():
-        return json.loads(JOBS_FILE.read_text())
-    return {"pending": [], "completed": []}
+def api(method: str, path: str, data=None, base=DEFAULT_URL):
+    url = base.rstrip("/") + path
+    body = None
+    headers = {}
+    if data is not None:
+        body = json.dumps(data).encode()
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=body, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode())
 
 
-def save_jobs(data):
-    JOBS_FILE.write_text(json.dumps(data, indent=2))
-
-
-def create_inference_job(prompt: str, target_contributors: int = 1):
-    """
-    Create a job that will be run by contributors.
-    In v0.5 the job is simple text generation; later it becomes
-    pieces of a larger shared inference or training step.
-    """
-    job_id = f"job_{int(time.time())}_{hashlib.sha256(prompt.encode()).hexdigest()[:8]}"
-    job = {
-        "id": job_id,
-        "type": "inference",
-        "prompt": prompt,
-        "target_contributors": target_contributors,
-        "status": "pending",
-        "created_at": datetime.now().isoformat(),
-        "results": [],
-    }
-    data = load_jobs()
-    data["pending"].append(job)
-    save_jobs(data)
-    return job
-
-
-def list_pending():
-    return load_jobs()["pending"]
-
-
-def list_completed():
-    return load_jobs()["completed"]
-
-
-def mark_completed(job_id: str, result: dict):
-    data = load_jobs()
-    pending = data["pending"]
-    for i, j in enumerate(pending):
-        if j["id"] == job_id:
-            j["status"] = "completed"
-            j["results"].append(result)
-            j["completed_at"] = datetime.now().isoformat()
-            data["completed"].append(j)
-            del pending[i]
-            break
-    save_jobs(data)
-    # also save result file
-    path = RESULTS_DIR / f"{job_id}.json"
-    path.write_text(json.dumps(result, indent=2))
-
-
-def print_status():
-    data = load_jobs()
-    print("\n=== RAMduck Owner Coordinator ===")
-    print(f"Version     : {VERSION}")
-    print(f"Data folder : {DATA_DIR}")
-    print(f"Pending jobs: {len(data['pending'])}")
-    print(f"Completed   : {len(data['completed'])}")
-    print()
-    if data["pending"]:
-        print("Pending:")
-        for j in data["pending"]:
-            print(f"  \u2022 {j['id']}  |  {j['prompt'][:50]}\u2026")
-    print()
-
-
-def interactive():
+def interactive(base: str):
     print("=" * 55)
-    print("  RAMduck Owner Coordinator v0.5")
-    print("  Use contributors’ power to run (and later train) your AI")
+    print(f"  RAMduck Owner Coordinator v{VERSION}")
+    print(f"  Server: {base}")
     print("=" * 55)
-    print()
     print("Commands:")
-    print("  status          – show pending / completed jobs")
-    print("  run <prompt>    – create an inference job for the shared AI")
-    print("  results         – list completed results")
-    print("  help            – show this help")
-    print("  quit            – exit")
+    print("  status             – server + job status")
+    print("  run <prompt>       – create job (auto-sent to contributors)")
+    print("  results            – list completed result files")
+    print("  quit")
     print()
 
     while True:
@@ -113,7 +48,6 @@ def interactive():
         except (EOFError, KeyboardInterrupt):
             print("\nBye.")
             break
-
         if not cmd:
             continue
         if cmd in ("quit", "exit", "q"):
@@ -122,25 +56,45 @@ def interactive():
             print("status | run <prompt> | results | quit")
             continue
         if cmd == "status":
-            print_status()
+            try:
+                s = api("GET", "/status", base=base)
+                print(f"  Pending   : {s['pending']}")
+                print(f"  Assigned  : {s['assigned']}")
+                print(f"  Completed : {s['completed']}")
+                print(f"  Workers   : {s['workers_online']} online")
+            except Exception as e:
+                print(f"  Cannot reach server: {e}")
+                print("  Start it with:  python server.py")
             continue
         if cmd == "results":
-            for f in sorted(RESULTS_DIR.glob("*.json")):
+            results_dir = Path.home() / ".ramduck-owner" / "results"
+            if not results_dir.exists():
+                print("  No results yet.")
+                continue
+            for f in sorted(results_dir.glob("*.json")):
                 print(f"  {f.name}")
             continue
         if cmd.startswith("run "):
             prompt = cmd[4:].strip()
             if not prompt:
-                print("Usage: run <your prompt>")
+                print("Usage: run <prompt>")
                 continue
-            job = create_inference_job(prompt)
-            print(f"Created job {job['id']}")
-            print("In the full system this job is sent to online contributors.")
-            print("For now you can also have a contributor run the same prompt")
-            print("with the desktop app and then paste the result hash back here.")
+            try:
+                r = api("POST", "/add_job", {"prompt": prompt}, base=base)
+                print(f"  Job created: {r['job']['id']}")
+                print("  It will be picked up automatically by online contributors.")
+            except Exception as e:
+                print(f"  Failed: {e}")
             continue
         print("Unknown command. Type help.")
 
 
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--server", default=DEFAULT_URL, help="Owner server URL")
+    args = parser.parse_args()
+    interactive(args.server)
+
+
 if __name__ == "__main__":
-    interactive()
+    main()

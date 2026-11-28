@@ -1,82 +1,59 @@
-# RAMduck Blockchain v0.5
+# RAMduck Blockchain v0.6
 
-**Contributors give computer power. You use that combined power to train and run one shared AI.**
-
----
-
-## The model
-
-- People install a desktop app and leave it running.
-- Their machines only **supply power**.
-- On **your** computer you use everyone’s power together to:
-  - **Run** the AI
-  - **Train** the AI (foundation ready, full distributed training comes next)
-
-All contributors work on the **same** AI. More people online = more power for you.
+**Contributors give power. Jobs are automatic. You use the pooled power to run (and later train) one shared AI.**
 
 ---
 
-## Two pieces of software
+## How it works now
 
-### 1. Contributor App (what other people install)
-```bash
-cd worker
-pip install torch transformers   # for real AI tasks
-python app.py
-```
-They click **Start Offering Power** and can run AI jobs you send.
+1. **You** start the owner server on your computer:
+   ```bash
+   cd owner
+   python server.py
+   ```
+2. **You** create jobs with the coordinator:
+   ```bash
+   python coordinator.py
+   owner> run The future of decentralized AI is
+   ```
+3. **Contributors** open the desktop app, set your server URL (if not local), and click **Start Offering Power**.
+4. Their apps automatically pull jobs, run the AI, and send results back to you.
 
-### 2. Owner Coordinator (only you run this)
+No manual copy-paste of jobs. The pool works automatically.
+
+---
+
+## Quick start
+
+### On your computer (owner)
 ```bash
 cd owner
-python coordinator.py
+python server.py          # terminal 1 – keep running
+python coordinator.py     # terminal 2
+owner> run Your prompt here
+owner> status
 ```
-Commands:
-- `run <prompt>` – create a job for the shared AI
-- `status` – see pending / completed work
-- `results` – list results
+
+### On contributor computers
+```bash
+cd worker
+pip install torch transformers   # once
+python app.py
+```
+- Paste your server URL if they are not on the same machine (e.g. `http://YOUR_IP:8742`)
+- Click **Start Offering Power**
 
 ---
 
-## Current status (v0.5)
+## Status
 
-| Feature                        | Status          |
-|--------------------------------|-----------------|
-| Contributor desktop app        | Working         |
-| Real lightweight AI on nodes   | Working         |
-| Owner coordinator              | Working (basic) |
-| Shared “one AI” design         | Defined         |
-| Automatic job distribution     | Next            |
-| Full distributed training      | Later           |
-| Credit minting from results    | Manual for now  |
-
----
-
-## Project structure
-
-```
-RAMduck/
-├── README.md
-├── contracts/          ← Credits + Jobs contracts
-├── worker/             ← App that contributors install
-│   ├── app.py
-│   ├── install.sh
-│   └── …
-├── owner/              ← Tools only you run
-│   └── coordinator.py
-└── docs/
-    ├── 01-vision.md
-    ├── 02-credit-system.md
-    ├── 03-architecture.md
-    └── 04-roadmap.md
-```
-
----
-
-## Next steps
-
-1. Deploy the contracts to a testnet.
-2. Connect the coordinator so it can automatically push jobs to online contributor apps.
-3. Add proper distributed training steps (micro-batches → you aggregate).
+| Feature                         | Status        |
+|---------------------------------|---------------|
+| Contributor desktop app         | Working       |
+| Real lightweight AI on nodes    | Working       |
+| Automatic job pull & result push| Working       |
+| Owner server + coordinator      | Working       |
+| Shared “one AI” design          | Defined       |
+| Full distributed training       | Next phase    |
 
 Repo: https://github.com/Marcus-Apostol/RAMduck-blockchain
