@@ -3,5 +3,5 @@
   "version": "0.9.9",
   "server_url": "http://127.0.0.1:8742",
   "bootstrap_url": "https://raw.githubusercontent.com/Marcus-Apostol/RAMduck-blockchain/main/network.json",
-  "notes": "Workers share one server via server_url. Same 24-word phrase = same credits on any PC. Local network.json is preferred over bootstrap."
+  "notes": "Workers share one server via server_url. Same 24-word phrase = same credits on any PC."
 }
