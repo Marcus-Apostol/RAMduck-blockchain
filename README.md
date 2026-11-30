@@ -4,6 +4,10 @@
 
 > **Current release: Beta v0.9.9** for testers.
 
+This repository is **public** and contains only the **Worker** and **ChatDuck** apps.
+
+Owner / server / train tools live in a **private** repo: [RAMduck-owner](https://github.com/Marcus-Apostol/RAMduck-owner) (owner access only).
+
 ## Downloads (users / beta testers)
 
 | Platform | Pack |
@@ -15,14 +19,12 @@
 
 Attach the zip files to a **v0.9.9** GitHub Release (Assets).
 
-## Apps
+## Apps (this public repo)
 
 | App | Who | Purpose |
 |-----|-----|---------|
 | **Worker** | Testers / miners | Mine power, earn credits, run FLAN-T5 jobs |
 | **ChatDuck** | Everyone | Chat UI — workers answer |
-| **Owner Admin** | Network owner only | Private server (toggle workers join) |
-| **RAMduck Train** | Owner only | Dataset + training rounds |
 
 ## Credits (automatic)
 
@@ -69,14 +71,11 @@ Fallback probes include localhost and the GitHub bootstrap URL.
 - FLAN-T5 AI engine (small / base / large by power)
 - Case-insensitive + punctuation-insensitive question matching
 - 24-word recovery phrase (BIP39 wordlist)
-- Bulk train import: `--Question -Answer` format
-- Owner server private by default; toggle “workers join this server”
 - Auto network join for workers
 
-## Repo layout
+## Repo layout (public)
 
 ```
-owner/     # server, admin, train (owner only)
 worker/    # miner + AI engine + mnemonic
 chatduck/  # public chat app
 contracts/ # Solidity sketches
@@ -84,9 +83,7 @@ docs/      # design notes
 network.json
 ```
 
-## Owner pack (do not publish to testers)
-
-Keep `RAMduck-v0.9.9-Owner.zip` private. It includes Admin + Train + full source.
+Owner Admin, Train, and server code are **not** in this repo.
 
 ## License / status
 
