@@ -1,0 +1,16 @@
+RAMduck Worker — install (no Python)
+
+After the owner builds standalone EXEs (BUILD_EXE_WINDOWS.bat):
+
+1. Copy these files to the worker PC (same folder):
+   - RAMduck Worker.exe
+     (or the whole "RAMduck Worker" folder if Full AI build)
+   - network.json
+
+2. Double-click RAMduck Worker.exe
+
+3. Set Power → Start Mining
+
+4. Optional: ChatDuck.exe in the same folder to chat
+
+No Python install required.

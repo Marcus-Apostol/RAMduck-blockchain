@@ -16,33 +16,31 @@ def load_wordlist() -> list[str]:
             words = [ln.strip().lower() for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
             if len(words) >= 2048:
                 return words[:2048]
+    # emergency fallback
     return [f"word{i:04d}" for i in range(2048)]
 
 
+def generate_phrase(n_words: int = 24) -> str:
+    words = load_wordlist()
+    chosen = [secrets.choice(words) for _ in range(n_words)]
+    return " ".join(chosen)
+
+
 def normalize_phrase(phrase: str) -> str:
-    return " ".join((phrase or "").strip().lower().split())
+    return " ".join(phrase.strip().lower().split())
+
+
+def validate_phrase(phrase: str) -> bool:
+    words = load_wordlist()
+    parts = normalize_phrase(phrase).split()
+    if len(parts) not in (12, 15, 18, 21, 24):
+        return False
+    return all(w in words for w in parts)
 
 
 def phrase_to_worker_id(phrase: str) -> str:
     norm = normalize_phrase(phrase)
-    if not norm:
-        raise ValueError("empty phrase")
-    return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
-
-
-def generate_phrase() -> str:
-    words = load_wordlist()
-    picks = [words[secrets.randbelow(len(words))] for _ in range(24)]
-    return " ".join(picks)
-
-
-def validate_phrase(phrase: str) -> tuple[bool, str]:
-    words = load_wordlist()
-    wordset = set(words)
-    parts = normalize_phrase(phrase).split()
-    if len(parts) != 24:
-        return False, f"Need exactly 24 words (got {len(parts)})"
-    bad = [w for w in parts if w not in wordset]
-    if bad:
-        return False, f"Unknown words: {', '.join(bad[:5])}"
-    return True, ""
+    if not validate_phrase(norm):
+        raise ValueError("Invalid security phrase")
+    digest = hashlib.sha256(norm.encode("utf-8")).hexdigest()
+    return digest[:16]
