@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-RAMduck AI Engine v0.9.6
-FLAN-T5 via AutoModelForSeq2SeqLM (works with new transformers).
+RAMduck AI Engine v0.9.9
+FLAN-T5 via AutoModelForSeq2SeqLM (works with new transformers that
+removed the text2text-generation pipeline task).
 """
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ import re
 from datetime import datetime
 from typing import Callable, Optional
 
-VERSION = "0.9.6"
+VERSION = "0.9.9"
 
 _model = None
 _tokenizer = None
@@ -55,19 +56,25 @@ def _pick_device():
 
 
 def load_model(model_id: str, progress: Optional[Callable[[str], None]] = None):
+    """Load FLAN-T5 directly (no pipeline task name — version-proof)."""
     global _model, _tokenizer, _loaded_model_id, _device
+
     if _model is not None and _loaded_model_id == model_id:
         return _model, _tokenizer
+
     import torch
     from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
     if progress:
         progress(f"Loading {model_id} (first time downloads weights)…")
+
     _device = _pick_device()
     _tokenizer = AutoTokenizer.from_pretrained(model_id)
     _model = AutoModelForSeq2SeqLM.from_pretrained(model_id)
     _model.to(_device)
     _model.eval()
     _loaded_model_id = model_id
+
     if progress:
         progress(f"Ready on {_device}: {model_id}")
     return _model, _tokenizer
