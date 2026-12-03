@@ -1,7 +1,9 @@
 {
   "network_name": "RAMduck Main",
-  "version": "0.9.9",
+  "version": "0.9.10",
   "server_url": "http://127.0.0.1:8742",
   "bootstrap_url": "https://raw.githubusercontent.com/Marcus-Apostol/RAMduck-blockchain/main/network.json",
-  "notes": "Workers share one server via server_url. Same 24-word phrase = same credits on any PC."
+  "download_url": "https://github.com/Marcus-Apostol/RAMduck-blockchain/releases",
+  "download_page": "https://github.com/Marcus-Apostol/RAMduck-blockchain/releases",
+  "notes": "v0.9.10 — auto-update check, Arch venv install, always-on owner server. Same 24-word phrase = same credits on any PC."
 }
