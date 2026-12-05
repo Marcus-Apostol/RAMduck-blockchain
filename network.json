@@ -1,9 +1,12 @@
 {
   "network_name": "RAMduck Main",
-  "version": "0.9.10",
-  "server_url": "http://127.0.0.1:8742",
+  "version": "0.9.11",
+  "mode": "decentralized",
   "bootstrap_url": "https://raw.githubusercontent.com/Marcus-Apostol/RAMduck-blockchain/main/network.json",
   "download_url": "https://github.com/Marcus-Apostol/RAMduck-blockchain/releases",
   "download_page": "https://github.com/Marcus-Apostol/RAMduck-blockchain/releases",
-  "notes": "v0.9.10 — auto-update check, Arch venv install, always-on owner server. Same 24-word phrase = same credits on any PC."
+  "notes": "v0.9.11 — automatic installer, auto-update apply, decentralized local job board (no owner server required). Workers power the AI. Same 24-word phrase = same credits.",
+  "job_board": "local",
+  "server_url": "",
+  "fallback_urls": []
 }
